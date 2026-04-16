@@ -8,10 +8,11 @@ third_party {
   identifier {
     type: "Git"
     value: "https://github.com/google/error-prone.git"
+    # This v2.41.0^ (the parent of v2.41.0) because the tags do not belong to any branch.
+    # Importing the parent commit also avoids merge conflicts in the pom.xml files.
+    version: "6161d4eabdaf3988911a14bf31b45411004df69b"
+    closest_version: "v2.41.0"
     primary_source: true
   }
-  # This v2.41.0^ (the parent of v2.41.0) because the tags do not belong to any branch.
-  # Importing the parent commit also avoids merge conflicts in the pom.xml files.
-  version: "6161d4eabdaf3988911a14bf31b45411004df69b"
   last_upgrade_date { year: 2025 month: 7 day: 24}
 }
