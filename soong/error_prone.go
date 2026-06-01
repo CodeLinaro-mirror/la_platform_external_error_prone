@@ -151,6 +151,9 @@ func init() {
 		// Disable the check which is introduced by the Java target 21 until modules 
 		// can be fixed individually (b/377918299).
 		"-Xep:PatternMatchingInstanceof:OFF",
+		// Configures Error Prone to permit @if as a custom Javadoc tag to support Android's
+		// Metalava-processed conditional Javadoc.
+		"-XepOpt:Javadoc:customTags=if",
 	}
 
 	config.ErrorProneFlags = []string{
