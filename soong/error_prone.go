@@ -21,13 +21,6 @@ import (
 func init() {
 	// These values are set into build/soong/java/config/config.go so that soong doesn't have any
 	// references to external/error_prone, which may not always exist.
-	config.ErrorProneClasspath = []string{
-		"external/error_prone/error_prone/error_prone_core-2.41.0-with-dependencies.jar",
-		"external/error_prone/error_prone/error_prone_annotations-2.41.0.jar",
-		"external/error_prone/error_prone/error_prone_type_annotations-2.41.0.jar",
-		"external/error_prone/checkerframework/dataflow-errorprone-3.39.0.jar",
-		"external/error_prone/jFormatString/jFormatString-3.0.0.jar",
-	}
 
 	// The checks that are fatal to the build.
 	config.ErrorProneChecksError = []string{
@@ -158,6 +151,9 @@ func init() {
 		// Disable the check which is introduced by the Java target 21 until modules 
 		// can be fixed individually (b/377918299).
 		"-Xep:PatternMatchingInstanceof:OFF",
+		// Configures Error Prone to permit @if as a custom Javadoc tag to support Android's
+		// Metalava-processed conditional Javadoc.
+		"-XepOpt:Javadoc:customTags=if",
 	}
 
 	config.ErrorProneFlags = []string{
